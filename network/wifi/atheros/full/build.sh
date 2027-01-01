@@ -125,7 +125,11 @@ for f in $halsrc; do $w98cc -std=gnu99 -w $halinc -c "$f" -o "$(obj "$work/w98" 
 for f in $drvsrc $netsrc; do $w98cc -std=gnu99 -w $def $inc -c "$f" -o "$(obj "$work/w98" "$f")"; done
 # shellcheck disable=SC2086
 for f in $own $top; do $w98cc -std=gnu11 $ownwarn $def $owninc -c "$f" -o "$(obj "$work/w98" "$f")"; done
-i686-w64-mingw32-ld -r -o "$work/ATHFULL.O" "$work"/w98/*.o
+# In a fixed order: "*.o" alone is sorted differently on a Mac and on Linux, and
+# another order is another file. "_", "-" and "." come first, in that order.
+# shellcheck disable=SC2046
+(cd "$work/w98" && i686-w64-mingw32-ld -r -o "$work/ATHFULL.O" \
+    $(printf '%s\n' *.o | tr '_.-' '\001\003\002' | LC_ALL=C sort -f | tr '\001\003\002' '_.-'))
 i686-w64-mingw32-size "$work/ATHFULL.O"
 # The Windows 98 kernel's stack is small. What each function takes of it
 # (the compiler's own count, -fstack-usage): the biggest, and none of ours
