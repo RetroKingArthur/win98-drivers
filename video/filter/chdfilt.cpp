@@ -7,6 +7,7 @@
 static const struct { unsigned long a; unsigned short b, c; unsigned char d[8]; } g_clsid =
     { 0x47221482, 0x3833, 0x4137, { 0xA0, 0x07, 0x7A, 0xEB, 0xF0, 0x57, 0xA8, 0x23 } };
 #include <windows.h>
+#define NO_DSHOW_STRSAFE        /* older headers forbid wsprintfA without it */
 #include <dshow.h>
 #include <dvdmedia.h>
 extern "C" {
