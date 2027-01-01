@@ -18,7 +18,7 @@
  * (Atom N2xx/Z5xx): on anything else the VxD only reports CPUID and halts.
  *
  * The app loads it with CreateFile("\\\\.\\<path>\\W98CPU.VXD"). The idle
- * callback cannot be removed, so the VxD refuses to unload (as W98WIFI).
+ * callback cannot be removed, so the VxD refuses to unload (as W98NET).
  *
  * Build: clang -target i686-pc-windows-msvc, linked to LE by tools/mkvxd.py.
  * VMM service numbers: Windows 98 DDK VMM.H (Call_When_Idle = 0x3A).

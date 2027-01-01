@@ -3,7 +3,7 @@
 #
 #   wifi/       W98ATH.SYS + .INF   Wi-Fi, Atheros AR9285
 #   ethernet/   W98ALC.SYS + .INF   Ethernet, Atheros AR8132
-#   vxd/        W98WIFI.VXD         how a program reaches them
+#   vxd/        W98NET.VXD          how a program reaches them
 #
 #   ./build.sh [outdir]       default outdir: ./build
 #
@@ -24,6 +24,6 @@ echo "== Ethernet: Atheros AR8132"; cat "$logs/ethernet"
 wait "$wifi" || bad=1
 echo "== Wi-Fi: Atheros AR9285"; cat "$logs/wifi"
 [ "$bad" = 0 ] || { echo "a network driver did not build, see above" >&2; exit 1; }
-echo "== W98WIFI.VXD"
+echo "== W98NET.VXD"
 "$here/vxd/build.sh" "$out"
-ls -l "$out/W98WIFI.VXD"
+ls -l "$out/W98NET.VXD"

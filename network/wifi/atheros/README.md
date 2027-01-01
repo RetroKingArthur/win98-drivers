@@ -81,7 +81,7 @@ one ran on the VAIO. It is in the history (`drv/ath.c`, `drv/sta.c`,
 | Part | File | Responsible for |
 |---|---|---|
 | Network Tray | `NETTRAY.EXE` (`network/` in win98-apps) | What the user sees and decides: the list of networks, choosing one, the password, saved profiles. Runs the WPA2 handshake (password to keys) and hands the keys to the driver. Asks for an IP address; switches Wi-Fi off while the cable is in. Never touches the card |
-| The helper | `W98WIFI.VXD` (`../../vxd/`) | A pipe: Windows 98 gives a program no way to talk to a network driver, so it carries Network Tray's requests to the driver and the handshake's frames both ways |
+| The helper | `W98NET.VXD` (`../../vxd/`) | A pipe: Windows 98 gives a program no way to talk to a network driver, so it carries Network Tray's requests to the driver and the handshake's frames both ways |
 | The Wi-Fi driver | `ATHW.SYS` today; `W98ATH.SYS` here | Being a station: scanning, joining and leaving an access point, noticing it is gone, Ethernet frames to Wi-Fi frames and back, the transmit rate, loading the keys it is given into the chip. Decides nothing about which network or password |
 | The chip layer | inside the driver (`freebsd/`, the HAL) | The AR9285 itself: registers, reset, calibration, the EEPROM, the key table, the ciphers |
 | Windows | NDIS, TCP/IP | Loads the driver, gives it its interrupt and memory; everything above Ethernet |
