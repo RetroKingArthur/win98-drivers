@@ -1,0 +1,49 @@
+# Builds the compiler container (toolchain/Dockerfile) and publishes it as
+# ghcr.io/retrokingarthur/win98-toolchain:<toolchain/VERSION>. Runs only when
+# something in toolchain/ changes, and never replaces a version that exists.
+name: toolchain
+
+on:
+  push:
+    paths: ["toolchain/**", ".github/workflows/toolchain.yml"]
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE: ghcr.io/retrokingarthur/win98-toolchain
+
+jobs:
+  image:
+    strategy:
+      matrix:
+        include:
+          - { arch: amd64, runner: ubuntu-24.04 }
+          - { arch: arm64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build and publish, unless this version exists
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          t=$IMAGE:$(cat toolchain/VERSION)-${{ matrix.arch }}
+          if docker manifest inspect "$t" > /dev/null 2>&1; then echo "$t exists"; exit 0; fi
+          docker build --build-arg JOBS="$(nproc)" --label org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY -t "$t" toolchain
+          docker push "$t"
+  manifest:
+    needs: image
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: One name for both kinds of computer
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          t=$IMAGE:$(cat toolchain/VERSION)
+          docker manifest inspect "$t" > /dev/null 2>&1 || docker buildx imagetools create -t "$t" "$t-amd64" "$t-arm64"
+          docker buildx imagetools inspect "$t"
