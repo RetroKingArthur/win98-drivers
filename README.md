@@ -8,6 +8,7 @@ supported by Microsoft or the hardware's makers.
 | [`cards/`](cards/README.md) | Ricoh SD card (R5C822) and Memory Stick (R5C592) readers | `RICOHSD.MPD`, `RICOHMS.MPD` |
 | [`camera/`](camera/README.md) | USB Video Class cameras; tried with the VAIO VPCW11S1E's and the Samsung N150's | `W98CAM.SYS` |
 | [`laptop/`](laptop/README.md) | Fn keys, backlight, battery and processor speed of the Sony VAIO VPCW11S1E; battery of the Samsung N150 | `W98KEYS.VXD`, `W98CPU.VXD` |
+| [`network/`](network/README.md) | Wi-Fi: Atheros AR9285; Ethernet: Atheros AR8132 | `W98ATH.SYS`, `W98ALC.SYS`, `W98WIFI.VXD` |
 
 Each folder's README says what works and on which computer it was tried.
 `tools/` has the build tools the folders share.
@@ -23,7 +24,7 @@ it, and shows what it can do. How it asks depends on what Windows 98 offers:
 | Card readers, `.MPD` | as normal drive letters | Windows has a standard way to use a disk |
 | Laptop controls, `W98KEYS.VXD`, `W98CPU.VXD` | the program opens the driver and asks it | Windows 98 has no standard way; see [`laptop/`](laptop/README.md) |
 | Bluetooth, `W98BT.SYS` (not moved here yet) | the program opens `\\.\W98BT` and asks it | the same |
-| Wi-Fi and Ethernet, `W98ATH.SYS`, `W98ALC.SYS` (not moved here yet) | internet traffic: Windows networking. Control (scan, join, is the cable in): through a VxD that asks NDIS | NDIS owns network drivers and gives programs nothing to open |
+| Wi-Fi and Ethernet, `W98ATH.SYS`, `W98ALC.SYS` | internet traffic: Windows networking. Control (scan, join, is the cable in): through a VxD that asks NDIS; see [`network/`](network/README.md) | NDIS owns network drivers and gives programs nothing to open |
 
 ### `.SYS` or `.VXD`
 
