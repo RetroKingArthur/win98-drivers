@@ -9,6 +9,7 @@ supported by Microsoft or the hardware's makers.
 | [`camera/`](camera/README.md) | USB Video Class cameras; tried with the VAIO VPCW11S1E's and the Samsung N150's | `W98CAM.SYS` |
 | [`laptop/`](laptop/README.md) | Fn keys, backlight, battery and processor speed of the Sony VAIO VPCW11S1E; battery of the Samsung N150 | `W98KEYS.VXD`, `W98CPU.VXD` |
 | [`network/`](network/README.md) | Wi-Fi: Atheros AR9285; Ethernet: Atheros AR8132 | `W98ATH.SYS`, `W98ALC.SYS`, `W98WIFI.VXD` |
+| [`bluetooth/`](bluetooth/README.md) | USB Bluetooth radios; tried with the VAIO's Broadcom BCM2046 | `W98BT.SYS` |
 
 Each folder's README says what works and on which computer it was tried.
 `tools/` has the build tools the folders share.
@@ -23,7 +24,7 @@ it, and shows what it can do. How it asks depends on what Windows 98 offers:
 | Camera, `W98CAM.SYS` | Windows' own video capture | Windows has a standard way to use a camera, so any camera program works |
 | Card readers, `.MPD` | as normal drive letters | Windows has a standard way to use a disk |
 | Laptop controls, `W98KEYS.VXD`, `W98CPU.VXD` | the program opens the driver and asks it | Windows 98 has no standard way; see [`laptop/`](laptop/README.md) |
-| Bluetooth, `W98BT.SYS` (not moved here yet) | the program opens `\\.\W98BT` and asks it | the same |
+| Bluetooth, `W98BT.SYS` | the program opens `\\.\W98BT` and asks it | the same |
 | Wi-Fi and Ethernet, `W98ATH.SYS`, `W98ALC.SYS` | internet traffic: Windows networking. Control (scan, join, is the cable in): through a VxD that asks NDIS; see [`network/`](network/README.md) | NDIS owns network drivers and gives programs nothing to open |
 
 ### `.SYS` or `.VXD`
