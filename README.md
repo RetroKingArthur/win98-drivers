@@ -1,4 +1,4 @@
-# win98-drivers: drivers for Windows 98 SE
+# win98-drivers: drivers for Windows 98 SE <a href="https://buymeacoffee.com/retrokingarthur"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="32"></a>
 
 Drivers for hardware that has none on Windows 98 SE. Unofficial: not made or
 supported by Microsoft or the hardware's makers.
