@@ -16,7 +16,7 @@ Ricoh, Sony, the SD Association or Microsoft.
 
 Each driver is a stack, and only the bottom of it knows the card or the chip:
 
-    windows/miniport.c     Windows 98's SCSIPORT: finds the controller on PCI,
+    windows/miniport.c   Windows 98's SCSIPORT: finds the controller on PCI,
                          maps its registers, moves big transfers in pieces
                          so that Windows keeps running (rwslice.h), and the
                          diagnostic commands
@@ -38,6 +38,10 @@ Each driver is a stack, and only the bottom of it knows the card or the chip:
 - **Another Memory Stick reader** (JMicron, Texas Instruments) is a new file
   implementing `mshost.h` beside `r592.c`. The protocol in `mscard.c`,
   including the block map of the older cards and Memory Stick PRO, is reused.
+
+Each driver's INF writes `CardReader` (the cards it takes, such as `SD`) to the
+driver's registry key, so that a program can tell a card reader from other
+disks without knowing its maker. A new driver's INF should do the same.
 
 `tools/check_layers.sh` fails the build if `windows/` or `disk/` name a card or
 a chip, or if a protocol file touches a register itself.

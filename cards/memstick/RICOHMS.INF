@@ -39,6 +39,8 @@ HKR,,DevLoader,,*IOS
 HKR,,PortDriver,,RICOHMS.MPD
 HKR,,MiniPortDriver,,RICOHMS.MPD
 HKR,,DontLoadIfConflict,,"Y"
+; for programs: this is a card reader, and the cards it takes
+HKR,,CardReader,,"Memory Stick"
 
 [Strings]
 Provider="WIN98PC (unofficial)"

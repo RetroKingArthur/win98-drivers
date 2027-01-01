@@ -40,6 +40,8 @@ HKR,,DevLoader,,*IOS
 HKR,,PortDriver,,RICOHSD.MPD
 HKR,,MiniPortDriver,,RICOHSD.MPD
 HKR,,DontLoadIfConflict,,"Y"
+; for programs: this is a card reader, and the cards it takes
+HKR,,CardReader,,"SD"
 ; no DontLoadIfConflict: the driver is polled and needs no IRQ, and the
 ; BIOS assigns this function none
 
