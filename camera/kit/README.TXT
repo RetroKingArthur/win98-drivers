@@ -7,7 +7,7 @@ W98CAM.SYS + W98CAM.INF    the camera driver ("Chicony USB 2.0 Camera")
 
 Written for the VAIO VPCW11S1E's built-in camera. The driver also accepts
 any other USB Video Class (UVC) camera, under the name "USB Video Camera";
-that is untested. Such a camera must offer uncompressed (YUY2) video:
+the Samsung N150's works that way. Such a camera must offer uncompressed (YUY2) video:
 cameras that only send MJPEG give no picture.
 
 The camera becomes a normal Windows 98 video capture device. Video for

@@ -6,7 +6,7 @@ supported by Microsoft or the hardware's makers.
 | Folder | Hardware | Drivers |
 |---|---|---|
 | [`cards/`](cards/README.md) | Ricoh SD card (R5C822) and Memory Stick (R5C592) readers | `RICOHSD.MPD`, `RICOHMS.MPD` |
-| [`camera/`](camera/README.md) | USB Video Class cameras; written for the VAIO VPCW11S1E's (Chicony) | `W98CAM.SYS` |
+| [`camera/`](camera/README.md) | USB Video Class cameras; tried with the VAIO VPCW11S1E's and the Samsung N150's | `W98CAM.SYS` |
 
 Each folder's README says what works and on which computer it was tried.
 `tools/` has the build tools the folders share.

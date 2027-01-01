@@ -6,7 +6,7 @@ Written for the Sony VAIO VPCW11S1E's built-in camera (Chicony, USB
 
 | Folder | What | State |
 |---|---|---|
-| `windows/` | the Windows side of `W98CAM.SYS`: a Stream Class (STREAM.SYS) minidriver with one capture pin, and Windows 98's USB (`usb98.c`) | works on the VAIO |
+| `windows/` | the Windows side of `W98CAM.SYS`: a Stream Class (STREAM.SYS) minidriver with one capture pin, and Windows 98's USB (`usb98.c`) | works on the VAIO and a Samsung N150 |
 | `uvc/` | USB Video Class cameras: descriptors, probe / commit, payloads into frames (`uvc.c`), and the camera type (`uvc_cam.c`) | host-tested against a simulated camera |
 | `cam/` | `cam.h`, the line between the Windows side and a camera type; `yuy2.c`, the pictures programs get (RGB24, I420) | |
 | `docs/KS-NOTES.md` | the sources for every choice in the driver | |
@@ -32,7 +32,7 @@ gives no picture.
                        alternate settings, isochronous transfers
 
 - **Another UVC camera** needs nothing new; the driver already accepts any,
-  as "USB Video Camera" (untested on anything but the VAIO's).
+  as "USB Video Camera". The Samsung N150's (USB 0AC8:C33F) works that way.
 - **A camera that is not UVC** (the older vendor-specific webcams) is a new
   camera type: a folder like `uvc/` implementing `cam.h` on top of
   `usb98.h`. The Windows side stays as it is.
@@ -57,6 +57,6 @@ The tests:
   from packets, lost packets, starting and stopping, failures);
 - `cam/tests/test_yuy2.c`: RGB24, I420 and BMP from YUY2.
 
-The Windows side (`windows/`) is not host-tested: only the VAIO runs it. The
+The Windows side (`windows/`) is not host-tested: only a laptop runs it. The
 build checks that the driver imports only what Windows 98 SE exports
 (`tools/check_imports.py`).
