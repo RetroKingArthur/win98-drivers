@@ -33,7 +33,7 @@ $CC -nostdlib -nostartfiles -shared \
 
 # make it look like an NT driver image (not a DLL), fix the checksum, and
 # refuse anything that imports from somewhere other than SCSIPORT.SYS
-python3 -I "$root/tools/pefix.py" "$work/$name" --only-import SCSIPORT.SYS
+python3 -I "$root/../tools/pefix.py" "$work/$name" --only-import SCSIPORT.SYS
 # no .bss section: these drivers have never had one (everything is in .data)
 if i686-w64-mingw32-objdump -h "$work/$name" | grep -q ' \.bss '; then
     echo "$name has a .bss section: give the variable __attribute__((section(\".data\")))" >&2

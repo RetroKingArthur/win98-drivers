@@ -1,5 +1,5 @@
 # Build everything and run the host tests on every push to main and every
-# pull request; build a second time to check that the files it delivers are
+# pull request; build a second time to check that the files are
 # byte-identical, and keep them as an artifact for 14 days.
 name: build
 
@@ -27,21 +27,13 @@ jobs:
         run: ./build.sh
       - name: A second build gives the same files
         run: |
-          sha256sum \
-            build/sd/RICOHSD.MPD \
-            build/sd/RICOHSD.INF \
-            build/memstick/RICOHMS.MPD \
-            build/memstick/RICOHMS.INF \
-            | tee "$RUNNER_TEMP/first.txt"
+          find build -type f | sort | xargs sha256sum | tee "$RUNNER_TEMP/first.txt"
+          rm -rf build
           ./build.sh > /dev/null
           sha256sum -c "$RUNNER_TEMP/first.txt"
       - uses: actions/upload-artifact@v7
         with:
-          name: win98-card-${{ github.sha }}
-          path: |
-            build/sd/RICOHSD.MPD
-            build/sd/RICOHSD.INF
-            build/memstick/RICOHMS.MPD
-            build/memstick/RICOHMS.INF
+          name: win98-drivers-${{ github.sha }}
+          path: build/
           retention-days: 14
           if-no-files-found: error

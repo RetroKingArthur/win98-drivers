@@ -1,4 +1,4 @@
-# win98-card: card reader drivers for Windows 98 SE
+# Card reader drivers
 
 Drivers for SD card and Memory Stick readers on Windows 98 SE, written for the
 Ricoh readers in a Sony VAIO VPCW11S1E. Unofficial: not made or supported by
@@ -10,12 +10,11 @@ Ricoh, Sony, the SD Association or Microsoft.
 | `memstick/` | `RICOHMS.MPD`: Memory Stick and Memory Stick PRO (also Duo) on the Ricoh R5C592 (PCI 1180:0592) | works on the VAIO: MS PRO cards read and write, older Memory Stick types read only |
 | `disk/` | the card as a removable SCSI disk, shared by both, and `card.h`, the line between the shared layers and a card type | |
 | `win98/` | the SCSI miniport that Windows 98 loads, shared by both | |
-| `tools/` | `pefix.py`, `check_layers.sh` | |
+| `tools/` | `check_layers.sh` | |
 
 ## Layers
 
-The same way as the network drivers in win98-net, each driver is a stack, and
-only the bottom of it knows the card or the chip:
+Each driver is a stack, and only the bottom of it knows the card or the chip:
 
     win98/miniport.c     Windows 98's SCSIPORT: finds the controller on PCI,
                          maps its registers, moves big transfers in pieces
@@ -68,14 +67,3 @@ The Memory Stick driver follows notes written in our own words from Linux's
 `r592`, `memstick`, `ms_block` and `mspro_block` drivers
 (`memstick/docs/`). Linux was read for how the hardware behaves; none of its
 code is in here.
-
-## What is not here
-
-`SETUP.EXE`, which installs these on the computer, is in the
-[win98-pc](https://github.com/simaitis-arturas/win98-pc) repository, which keeps both drivers built from here
-(`machines/<model>/win98-card/`). No vendor file is in this repository, and
-none may be added.
-
-## Licence
-
-MIT: see `LICENSE`.
