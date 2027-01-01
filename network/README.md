@@ -8,7 +8,7 @@ by Atheros, Microsoft or the FreeBSD project.
 |---|---|---|
 | [`wifi/atheros/`](wifi/atheros/README.md) | `W98ATH.SYS`: Atheros AR9285 (PCI 168C:002B), 802.11n, WPA and WPA2 | passes its tests on a simulated card; runs on the Sony VAIO VPCW11S1E |
 | [`ethernet/atheros/`](ethernet/atheros/README.md) | `W98ALC.SYS`: Atheros AR8132 (PCI 1969:1062) | passes its tests on a simulated card; has run on the VAIO (the port worked; nothing measured yet) |
-| [`vxd/`](vxd/README.md) | `W98WIFI.VXD`: carries a program's requests to a network driver | works on the VAIO |
+| [`vxd/`](vxd/README.md) | `W98NET.VXD`: carries a program's requests to any network driver | passes its tests; not yet run on a laptop |
 | `bsd/` | the stand-in for FreeBSD's kernel that both drivers are built on | |
 | `windows/` | `ndis98.h`: NDIS 5.0 as Windows 98 SE has it, for both drivers | |
 | `tools/` | `check_imports.py`: the build fails if a driver needs something Windows 98 SE lacks | |
@@ -16,13 +16,14 @@ by Atheros, Microsoft or the FreeBSD project.
 ## How it works
 
     Browser, mail ... ──► Windows networking ──► NDIS ──► W98ATH.SYS / W98ALC.SYS
-    Network Tray ───────► the VxD ─────────────► NDIS ──► W98ATH.SYS / W98ALC.SYS
+    Network Tray ───────► W98NET.VXD ──────────► NDIS ──► W98ATH.SYS / W98ALC.SYS
 
 NDIS, the part of Windows that runs network cards, owns these drivers. Internet
 traffic reaches them through it, and no program needs to know about them.
 Network Tray (in win98-apps) also wants to scan for networks, join one, or ask
-whether the cable is in. NDIS gives a program nothing to open for that, so a VxD
-asks on its behalf.
+whether the cable is in. NDIS gives a program nothing to open for that, so
+`W98NET.VXD` asks on its behalf. It knows no chip, so a new driver needs no change
+in it or in Network Tray.
 
 ## Another card
 

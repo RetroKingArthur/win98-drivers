@@ -8,7 +8,7 @@ supported by Microsoft or the hardware's makers.
 | [`cards/`](cards/README.md) | Ricoh SD card (R5C822) and Memory Stick (R5C592) readers | `RICOHSD.MPD`, `RICOHMS.MPD` |
 | [`camera/`](camera/README.md) | USB Video Class cameras; tried with the VAIO VPCW11S1E's and the Samsung N150's | `W98CAM.SYS` |
 | [`laptop/`](laptop/README.md) | Fn keys, backlight, battery and processor speed of the Sony VAIO VPCW11S1E; battery of the Samsung N150 | `W98KEYS.VXD`, `W98CPU.VXD` |
-| [`network/`](network/README.md) | Wi-Fi: Atheros AR9285; Ethernet: Atheros AR8132 | `W98ATH.SYS`, `W98ALC.SYS`, `W98WIFI.VXD` |
+| [`network/`](network/README.md) | Wi-Fi: Atheros AR9285; Ethernet: Atheros AR8132 | `W98ATH.SYS`, `W98ALC.SYS`, `W98NET.VXD` |
 | [`bluetooth/`](bluetooth/README.md) | USB Bluetooth radios; tried with the VAIO's Broadcom BCM2046 | `W98BT.SYS` |
 
 Each folder's README says what works and on which computer it was tried.
@@ -25,7 +25,7 @@ it, and shows what it can do. How it asks depends on what Windows 98 offers:
 | Card readers, `.MPD` | as normal drive letters | Windows has a standard way to use a disk |
 | Laptop controls, `W98KEYS.VXD`, `W98CPU.VXD` | the program opens the driver and asks it | Windows 98 has no standard way; see [`laptop/`](laptop/README.md) |
 | Bluetooth, `W98BT.SYS` | the program opens `\\.\W98BT` and asks it | the same |
-| Wi-Fi and Ethernet, `W98ATH.SYS`, `W98ALC.SYS` | internet traffic: Windows networking. Control (scan, join, is the cable in): through a VxD that asks NDIS; see [`network/`](network/README.md) | NDIS owns network drivers and gives programs nothing to open |
+| Wi-Fi and Ethernet, `W98ATH.SYS`, `W98ALC.SYS` | internet traffic: Windows networking. Control (scan, join, is the cable in): through `W98NET.VXD`, which asks NDIS; see [`network/`](network/README.md) | NDIS owns network drivers and gives programs nothing to open |
 
 ### `.SYS` or `.VXD`
 
@@ -38,10 +38,8 @@ it, and shows what it can do. How it asks depends on what Windows 98 offers:
 
 ### Ideas, not done yet
 
-- **One network VxD, `W98NET.VXD`**, for Wi-Fi and Ethernet, with no chip's
-  details in it. Today's `W98WIFI.VXD` reads the VAIO's Ethernet chip directly
-  to see whether the cable is in. A `W98NET.DLL` with simple calls (scan,
-  connect) could follow if more programs need it.
+- **`W98NET.DLL`**, simple network calls (scan, connect) on top of `W98NET.VXD`, if
+  more programs need them.
 - **Could a network `.SYS` create its own entry, as Bluetooth does?** Perhaps;
   it has not been tried on Windows 98, and every network driver would need the
   same extra code.

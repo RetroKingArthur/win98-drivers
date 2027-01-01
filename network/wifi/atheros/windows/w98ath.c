@@ -5,7 +5,7 @@
  *
  * To Windows it is an Ethernet adapter that also answers the 802.11
  * requests of Windows XP, which is what Network Tray uses (through
- * W98WIFI.VXD) to list networks, join one and hand down the WPA2 keys.
+ * W98NET.VXD) to list networks, join one and hand down the WPA2 keys.
  *
  * How the start went is written to the adapter's registry key as "Look..."
  * values (ATHLOOK.EXE shows them) and, stage by stage, to the text screen
