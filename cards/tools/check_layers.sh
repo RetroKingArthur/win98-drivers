@@ -7,7 +7,7 @@ set -eu
 root=$(cd "$(dirname "$0")/.." && pwd)
 bad=0
 if grep -n -i -E 'ricoh|r5c|r592|sdhci|sdcard|mscard|sd\.h|ms\.h|memory stick|\bSD\b' \
-        "$root/win98/miniport.c" "$root/win98/rwslice.h" "$root/disk/card.h" "$root/disk/scsidisk.c" \
+        "$root/windows/miniport.c" "$root/windows/rwslice.h" "$root/disk/card.h" "$root/disk/scsidisk.c" \
         "$root/disk/scsidisk.h" | grep -v -E 'card\.h:.*(sd_glue|ms_glue|sdcard\.c over|mscard\.c over|sdhci\.c, r592\.c)'; then
     echo "check_layers: the Windows side or the disk layer names a card or chip (above)" >&2
     bad=1

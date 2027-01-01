@@ -13,7 +13,7 @@ echo "== layers"
 echo "== transfers in pieces"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-clang -O1 -Wall -Wextra -o "$work/test_rwslice" "$here/win98/test_rwslice.c"
+clang -O1 -Wall -Wextra -o "$work/test_rwslice" "$here/windows/test_rwslice.c"
 "$work/test_rwslice"
 echo "== SD card reader"
 "$here/sd/build.sh" "$out/sd"

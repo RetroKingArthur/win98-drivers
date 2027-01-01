@@ -24,6 +24,6 @@ clang -O1 -Wall -Wno-unused-function -I"$here/src" -I"$root/disk" -o "$work/test
 
 # 2. the driver: the shared miniport with SD over SDHCI
 # shellcheck disable=SC2086
-"$root/win98/miniport.sh" RICOHSD.MPD "$out" "$here/src" $src
-perl -pe 's/\r?\n/\r\n/' "$here/win98/RICOHSD.INF" > "$out/RICOHSD.INF"   # Win98 wants CRLF
+"$root/windows/miniport.sh" RICOHSD.MPD "$out" "$here/src" $src
+perl -pe 's/\r?\n/\r\n/' "$here/RICOHSD.INF" > "$out/RICOHSD.INF"   # Win98 wants CRLF
 echo "built $out/RICOHSD.MPD"

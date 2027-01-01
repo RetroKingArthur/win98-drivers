@@ -1,6 +1,6 @@
 /* card.h - what the layers above a card type need from it.
  *
- *   win98/miniport.c   Windows 98's SCSIPORT: PCI, registers, transfers in pieces
+ *   windows/miniport.c   Windows 98's SCSIPORT: PCI, registers, transfers in pieces
  *   disk/scsidisk.c    SCSI disk commands -> the functions below
  *   ---------------------------------------------------------------- card.h
  *   sd/src/sd_glue.c        SD cards       (sdcard.c over sdhci.c)
@@ -36,7 +36,7 @@ typedef struct card {
 #define CARD_EDATA  -1    /* these sectors cannot be read; the card itself is fine */
 #define CARD_EIO    -2    /* anything else: the card is started again */
 
-/* Big transfers are moved in pieces (win98/rwslice.h); the miniport counts
+/* Big transfers are moved in pieces (windows/rwslice.h); the miniport counts
  * how that went in the card's diagnostic page, which ends with these. */
 typedef struct card_pieces {
     u32 timer_calls;      /* HwTimer calls; 0 = the timer never fired, everything is done in one go */
@@ -68,7 +68,7 @@ u32  card_reg(card *c, unsigned off, unsigned width);   /* one register, for CAR
 const void *card_diag(card *c, u32 *len);    /* the diagnostic page (vendor command C1) */
 card_pieces *card_pieces_of(card *c);
 
-/* Register access and delays: win98/miniport.c, or a simulator in tests/.
+/* Register access and delays: windows/miniport.c, or a simulator in tests/.
  * Only a controller's code (sdhci.c, r592.c) reads or writes registers. */
 u8   hal_r8 (card *c, unsigned off);
 u16  hal_r16(card *c, unsigned off);

@@ -9,14 +9,14 @@ Ricoh, Sony, the SD Association or Microsoft.
 | `sd/` | `RICOHSD.MPD`: SD and SDHC cards on the Ricoh R5C822 (PCI 1180:0822), through the standard SD Host Controller interface | passes its tests on a simulated controller and card; on the VAIO it installs and the reader shows up as a drive, but it has never had a card in it |
 | `memstick/` | `RICOHMS.MPD`: Memory Stick and Memory Stick PRO (also Duo) on the Ricoh R5C592 (PCI 1180:0592) | works on the VAIO: MS PRO cards read and write, older Memory Stick types read only |
 | `disk/` | the card as a removable SCSI disk, shared by both, and `card.h`, the line between the shared layers and a card type | |
-| `win98/` | the SCSI miniport that Windows 98 loads, shared by both | |
+| `windows/` | the SCSI miniport that Windows 98 loads, shared by both | |
 | `tools/` | `check_layers.sh` | |
 
 ## Layers
 
 Each driver is a stack, and only the bottom of it knows the card or the chip:
 
-    win98/miniport.c     Windows 98's SCSIPORT: finds the controller on PCI,
+    windows/miniport.c     Windows 98's SCSIPORT: finds the controller on PCI,
                          maps its registers, moves big transfers in pieces
                          so that Windows keeps running (rwslice.h), and the
                          diagnostic commands
@@ -30,7 +30,7 @@ Each driver is a stack, and only the bottom of it knows the card or the chip:
     the controller       sd/src/sdhci.c              memstick/src/r592.c
 
 - **A new card type** (an xD or CompactFlash reader, say) is a new folder with
-  its own protocol, controller and glue; `win98/` and `disk/` stay as they
+  its own protocol, controller and glue; `windows/` and `disk/` stay as they
   are.
 - **Another SD reader**: nearly every PCI SD reader is a standard SD Host
   Controller, which `sdhci.c` already drives. It needs its PCI ID in
@@ -39,7 +39,7 @@ Each driver is a stack, and only the bottom of it knows the card or the chip:
   implementing `mshost.h` beside `r592.c`. The protocol in `mscard.c`,
   including the block map of the older cards and Memory Stick PRO, is reused.
 
-`tools/check_layers.sh` fails the build if `win98/` or `disk/` name a card or
+`tools/check_layers.sh` fails the build if `windows/` or `disk/` name a card or
 a chip, or if a protocol file touches a register itself.
 
 Both drivers are polled. The VAIO's BIOS gives its card readers no interrupt,

@@ -2,7 +2,7 @@
 # Builds one driver: the shared Windows side (miniport.c) and disk layer
 # (scsidisk.c) linked with one card type's sources.
 #
-#   win98/miniport.sh NAME.MPD OUTDIR INCLUDEDIR card-sources...
+#   windows/miniport.sh NAME.MPD OUTDIR INCLUDEDIR card-sources...
 #
 # The result is a freestanding i386 PE that imports only from SCSIPORT.SYS.
 set -eu

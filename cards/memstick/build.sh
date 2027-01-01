@@ -24,6 +24,6 @@ clang -O1 -Wall -Wextra -DMS_PRO_WRITES=1 -I"$here/src" -I"$root/disk" -I"$here/
 
 # 2. the driver: the shared miniport with Memory Stick over the R5C592
 # shellcheck disable=SC2086
-"$root/win98/miniport.sh" RICOHMS.MPD "$out" "$here/src" $src
-perl -pe 's/\r?\n/\r\n/' "$here/win98/RICOHMS.INF" > "$out/RICOHMS.INF"   # Win98 wants CRLF
+"$root/windows/miniport.sh" RICOHMS.MPD "$out" "$here/src" $src
+perl -pe 's/\r?\n/\r\n/' "$here/RICOHMS.INF" > "$out/RICOHMS.INF"   # Win98 wants CRLF
 echo "built $out/RICOHMS.MPD"
