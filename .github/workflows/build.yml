@@ -18,18 +18,13 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
-      - name: Install the build tools
-        run: |
-          sudo apt-get update -q
-          sudo apt-get install -y -q --no-install-recommends \
-            clang gcc-mingw-w64-i686 g++-mingw-w64-i686 mingw-w64-i686-dev perl python3
       - name: Build and test
-        run: ./build.sh
+        run: ./docker-build.sh
       - name: A second build gives the same files
         run: |
           find build -type f | sort | xargs sha256sum | tee "$RUNNER_TEMP/first.txt"
           rm -rf build
-          ./build.sh > /dev/null
+          ./docker-build.sh > /dev/null
           sha256sum -c "$RUNNER_TEMP/first.txt"
       - uses: actions/upload-artifact@v7
         with:

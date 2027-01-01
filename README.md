@@ -54,9 +54,16 @@ it, and shows what it can do. How it asks depends on what Windows 98 offers:
     ./build.sh
 
 builds every driver and runs the tests that need no Windows; the results are
-in `build/<folder>/`. `./build.sh cards` builds one folder. Needs `clang`,
-`python3`, `perl` and `mingw-w64` (macOS with Homebrew, or Ubuntu as in
-`.github/workflows/build.yml`).
+in `build/<folder>/`. `./build.sh cards` builds one folder.
+
+Releases and GitHub's builds use
+
+    ./docker-build.sh
+
+which does the same in a container with exact compiler versions (GCC 16.2, clang 21)
+and needs only Docker. It gives the same files on a Mac, on Linux and on GitHub.
+`./build.sh` alone uses the compilers installed here: `clang`, `python3`, `perl`,
+`openssl`, `zip` and `mingw-w64`; another compiler version gives other files.
 
 ## Licence
 

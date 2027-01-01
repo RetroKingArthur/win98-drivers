@@ -29,8 +29,12 @@ pictures back to the program.
 ## Licence and firmware
 
 **This folder is GPL v2** (`LICENSE` here), because of the Linux code; the rest of the
-repository is MIT. The firmware (`bcm70015fw.bin`) is Broadcom's and is not
-in this repository; the test programs read it from `C:\CHD\BCM70015.FW`.
+repository is MIT. The firmware is the
+program that runs inside the chip; the chip forgets it without power, and takes only
+one with Broadcom's signature. It (`bcm70015fw.bin`) is Broadcom's and is not in this
+repository; the test programs read it from `C:\CHD\BCM70015.FW`. Broadcom's licence allows
+passing it on unchanged, with their copyright and licence text (Debian did, in
+[firmware-crystalhd](https://sources.debian.org/src/firmware-crystalhd/)).
 
 ## Measured
 
@@ -60,8 +64,8 @@ interlaced video, 16-bit colour, standby.
 - H.264 only, and only the BCM70015.
 - No installer: Setup does not know this driver yet.
 - No host tests: only a computer with the chip runs it.
-- The firmware has to be found separately, and its licence checked before anybody
-  passes it on.
+- The firmware has to be found separately for now. It may be passed on with
+  Broadcom's licence text, so Setup could bring it.
 
 ## Ideas, not done yet
 
