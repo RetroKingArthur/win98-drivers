@@ -10,7 +10,7 @@ supported by Microsoft or the hardware's makers.
 | [`laptop/`](laptop/README.md) | Fn keys, backlight, battery and processor speed of the Sony VAIO VPCW11S1E; battery of the Samsung N150 | `W98KEYS.VXD`, `W98CPU.VXD` |
 | [`network/`](network/README.md) | Wi-Fi: Atheros AR9285; Ethernet: Atheros AR8132 | `W98ATH.SYS`, `W98ALC.SYS`, `W98NET.VXD` |
 | [`bluetooth/`](bluetooth/README.md) | USB Bluetooth radios; tried with the VAIO's Broadcom BCM2046 | `W98BT.SYS` |
-| [`video/`](video/README.md) | Broadcom Crystal HD video decoder (BCM70015), in some Samsung N150s: H.264 up to 1080p | `W98CHD.VXD`, `W98CHD.AX` |
+| [`video/`](video/README.md) | Broadcom Crystal HD video decoder (BCM70015), in some Samsung N150s: H.264 up to 1080p | `W98CHD.VXD`, `W98CHD.AX`, `W98FILE.AX` |
 | [`disk/`](disk/README.md) | SATA hard disks and SSDs | none: how to get Windows' own driver to take the disk |
 
 Each folder's README says what works and on which computer it was tried.
@@ -68,6 +68,6 @@ and needs only Docker. It gives the same files on a Mac, on Linux and on GitHub.
 
 ## Licence
 
-MIT: see `LICENSE`. Two parts carry their own: `video/` is GPL v2
-(`video/LICENSE`), and the files from FreeBSD in `network/` have their licence at
+MIT: see `LICENSE`. Three parts carry their own: `video/` is GPL v2
+(`video/LICENSE`), FFmpeg's files in it are LGPL 2.1 or later, and the files from FreeBSD in `network/` have their licence at
 the top of each.
