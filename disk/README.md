@@ -37,7 +37,7 @@ and takes it out again at a full uninstall.
 | | AHCI mode, with R. Loew's `AHCI.PDR` | Compatibility mode, with the setting |
 |---|---|---|
 | Who reads the disk | DOS and the BIOS: the AHCI driver loads but never takes the disk | Windows' own driver, with DMA |
-| Wrong 1 KB blocks in 130 MB read | 2 to 24 | 0, in 15 passes |
+| Wrong 1 KB blocks in 130 MB read | 2 to 24 | 0, in 9 passes |
 | Reading 130 MB | 11 seconds | 3 seconds |
 
 Compatibility mode without the setting also gave no wrong blocks (6 passes), at
