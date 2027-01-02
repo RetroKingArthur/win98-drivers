@@ -19,7 +19,7 @@ posix="-D_ISOC99_SOURCE -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -D_POSIX_C_SO
 
 # --- the filter
 cc=i686-w64-mingw32-gcc
-base="-march=pentium-m -mfpmath=sse -mstackrealign -mcrtdll=msvcrt-os"
+base="-march=pentium-m -mfpmath=sse -mstackrealign -mcrtdll=msvcrt-os -fmacro-prefix-map=$here=splitter"     # the same file wherever it is built
 compile "$work/o" x86 $cc $base -O2 $lang $posix -fno-tree-vectorize -U__STRICT_ANSI__ -D__USE_MINGW_ANSI_STDIO=1 \
     -D__printf__=__gnu_printf__ -D_WIN32_WINNT=0x0400 -DWINVER=0x0400 -I"$cfg/win98" $inc
 $cc $base -O2 -Wall -Wno-deprecated-declarations -I"$cfg/win98" -I"$cfg/common" -I"$ff" -c "$here/media.c" -o "$work/media.o"
