@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds W98CHD.VXD, W98CHD.AX and the test programs (default outdir: build/). Needs clang, i686-w64-mingw32-gcc, python3.
+# Builds W98CHD.VXD, W98CHD.AX, W98FILE.AX (splitter/build.sh) and the test programs (default outdir: build/). Needs clang, i686-w64-mingw32-gcc, python3.
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 out=${1:-$here/build}
@@ -38,4 +38,5 @@ i686-w64-mingw32-g++ -O2 -march=i586 -mno-sse -mno-mmx -mstackrealign -fno-stack
     -nostdlib -Wl,--subsystem,windows:4.0 -Wl,--major-os-version,4 -Wl,--minor-os-version,0 \
     -Wl,--disable-dynamicbase -Wl,--disable-nxcompat -Wl,--no-insert-timestamp -Wl,--strip-all -Wl,--image-base,0x1D980000 \
     -e _DllMain@12 -lstrmiids -luuid -lole32 -ladvapi32 -luser32 -lkernel32 -lgcc
+"$here/splitter/build.sh" "$out"
 ls -l "$out"
