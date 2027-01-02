@@ -62,10 +62,9 @@ interlaced video, 16-bit colour, standby.
 ## Limitations
 
 - H.264 only, and only the BCM70015.
-- No installer: Setup does not know this driver yet.
 - No host tests: only a computer with the chip runs it.
-- The firmware has to be found separately for now. It may be passed on with
-  Broadcom's licence text, so Setup could bring it.
+- The firmware is not in this repository. [win98-setup](https://github.com/RetroKingArthur/win98-setup)
+  includes it with Broadcom's licence text and installs it with the driver.
 
 ## Ideas, not done yet
 
