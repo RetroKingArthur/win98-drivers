@@ -11,6 +11,7 @@ supported by Microsoft or the hardware's makers.
 | [`network/`](network/README.md) | Wi-Fi: Atheros AR9285; Ethernet: Atheros AR8132 | `W98ATH.SYS`, `W98ALC.SYS`, `W98NET.VXD` |
 | [`bluetooth/`](bluetooth/README.md) | USB Bluetooth radios; tried with the VAIO's Broadcom BCM2046 | `W98BT.SYS` |
 | [`video/`](video/README.md) | Broadcom Crystal HD video decoder (BCM70015), in some Samsung N150s: H.264 up to 1080p | `W98CHD.VXD`, `W98CHD.AX` |
+| [`disk/`](disk/README.md) | SATA hard disks and SSDs | none: how to get Windows' own driver to take the disk |
 
 Each folder's README says what works and on which computer it was tried.
 `tools/` has the build tools the folders share.
